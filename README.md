@@ -33,3 +33,5 @@ Daftar produk tersimpan melalui LocalStorage perangkat. Perhitungan cetak tersed
 [GitHub Actions](.github/workflows/ci.yml) menjalankan tes dan build untuk push ke `main`, pull request, atau pemicu manual. GitHub Pages membatasi penggunaan untuk situs yang fungsi utamanya memfasilitasi transaksi komersial. Gunakan repositori GitHub untuk kode dan CI, lalu gunakan hosting statis yang mendukung toko aktif untuk versi dengan pemesanan WhatsApp. [Batas penggunaan GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
 Pengaturan build untuk hosting statis adalah `npm ci`, `npm run build`, dan direktori publikasi `dist`. Vite memakai path relatif dan HashRouter sehingga aset dan rute bekerja saat aplikasi disajikan di root maupun subdirektori. [Dokumentasi path relatif Vite](https://vite.dev/guide/build.html#relative-base).
+
+Setelah workflow pada branch `main` berhasil, buka tab **Actions** dan unduh **ukir-pecah-dist** dari bagian **Artifacts** pada run tersebut. Ekstrak ZIP dan unggah isinya ke hosting statis. Pastikan `index.html` berada di root direktori publikasi. Folder `dist/` tetap diabaikan Git.
