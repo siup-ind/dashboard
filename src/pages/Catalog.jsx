@@ -100,12 +100,12 @@ function Product({ product, focusForm }) {
           {product.minOrder && <div><dt>Minimum pesanan</dt><dd>{minimum} item</dd></div>}
           {product.leadTime && <div><dt>Waktu pengerjaan</dt><dd>{product.leadTime}</dd></div>}
         </dl>}
-        {!pagesDemo && product.available && <form className="form-grid" onSubmit={add} noValidate onChange={() => { setAdded(false); setError('') }}>
+        {product.available && <form className="form-grid" onSubmit={add} noValidate onChange={() => { setAdded(false); setError('') }}>
           {Object.entries(product.options ?? {}).map(([label, choices]) => <label className="field" key={label}>{label}<select value={options[label] ?? ''} onChange={(event) => setOptions({ ...options, [label]: event.target.value })}><option value="">Diskusikan dengan admin</option>{choices.map((choice) => <option key={choice}>{choice}</option>)}</select></label>)}
           <label className="field">Jumlah<input ref={countInput} type="number" min={minimum} max={maxQuantity} step="1" inputMode="numeric" required value={count} onChange={(event) => setCount(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? 'product-error' : undefined} /></label>
           <label className="field full"><span>Catatan atau spesifikasi <span className="optional">Opsional</span></span><textarea maxLength={notesLimit} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Nama acara, tulisan, atau kebutuhan desain" /></label>
           {error && <p className="error full" role="alert" id="product-error">{error}</p>}
-          <div className="actions full"><button className="button button-primary" type="submit"><ShoppingBag size={17} />Tambahkan ke pesanan</button>{validCount && <WhatsApp className="button button-light-outline" message={souvenirMessage([{ product, ...details }], {}, appConfig.exampleCatalog)}>Tanya via WhatsApp</WhatsApp>}</div>
+          <div className="actions full"><button className="button button-primary" type="submit"><ShoppingBag size={17} />{pagesDemo ? 'Tambah ke keranjang' : 'Tambahkan ke pesanan'}</button>{validCount && <WhatsApp className="button button-light-outline" message={souvenirMessage([{ product, ...details }], {}, appConfig.exampleCatalog)}>Tanya via WhatsApp</WhatsApp>}</div>
           {added && <div className="notice full" role="status">Produk ditambahkan. <Link to="/pesanan" className="text-link">Lihat daftar pesanan</Link></div>}
         </form>}
       </div>

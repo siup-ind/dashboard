@@ -41,7 +41,7 @@ export default function Layout() {
           {links.filter(([url]) => !pagesDemo || url !== '/kontak').map(([url, text]) => <NavLink key={url} to={url} end={url === '/'} onClick={() => setOpen(false)}>{text}</NavLink>)}
         </nav>
         <div className="header-actions">
-          {!pagesDemo && <NavLink className="cart-link" to="/pesanan" aria-label={`Daftar pesanan, ${items.length} item`}><ShoppingBag size={18} /><span>{items.length}</span></NavLink>}
+          <NavLink className="cart-link" to="/pesanan" aria-label={`Daftar pesanan, ${items.length} item`}><ShoppingBag size={18} /><span>{items.length}</span></NavLink>
           <WhatsApp className="button button-header" />
           <button ref={menuButton} type="button" className="icon-button mobile-toggle" aria-controls="site-navigation" aria-expanded={open} aria-label={open ? 'Tutup menu' : 'Buka menu'} onClick={() => setOpen(!open)}>{open ? <X size={21} /> : <Menu size={21} />}</button>
         </div>
@@ -52,7 +52,7 @@ export default function Layout() {
     <footer className="footer">
       <div className="container footer-grid">
         <div><Brand /><p>Cinderamata personal dan layanan cetak di Kamal, Bangkalan.</p></div>
-        <div><h2>Jelajahi</h2><Link to="/katalog">Katalog cinderamata</Link><Link to="/percetakan">Kalkulator percetakan</Link>{!pagesDemo && <Link to="/pesanan">Daftar pesanan</Link>}</div>
+        <div><h2>Jelajahi</h2><Link to="/katalog">Katalog cinderamata</Link><Link to="/percetakan">Kalkulator percetakan</Link><Link to="/pesanan">Daftar pesanan</Link></div>
         {!pagesDemo && <div><h2>Kunjungi toko</h2>{appConfig.address && <p className="contact-line"><MapPin size={17} />{appConfig.address}</p>}{appConfig.operatingHours && <p className="contact-line"><Clock3 size={17} />{appConfig.operatingHours}</p>}</div>}
         {!pagesDemo && <div><h2>Hubungi kami</h2><WhatsApp className="button button-dark-outline">Chat WhatsApp</WhatsApp>{appConfig.instagramUrl && <a href={appConfig.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a>}</div>}
       </div>

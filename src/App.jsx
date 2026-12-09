@@ -14,7 +14,7 @@ export default function App() {
     <Route path="katalog" element={<Catalog />} />
     <Route path="katalog/:slug" element={<ProductDetail />} />
     <Route path="percetakan" element={<Print />} />
-    {!pagesDemo && <Route path="pesanan" element={<Order />} />}
+    <Route path="pesanan" element={<Order />} />
     <Route path="tentang" element={<About />} />
     {!pagesDemo && <Route path="kontak" element={<Contact />} />}
     <Route path="*" element={<section className="container page-section"><Empty title="Halaman tidak ditemukan"><Link className="button button-primary" to="/">Kembali ke beranda</Link></Empty></section>} />

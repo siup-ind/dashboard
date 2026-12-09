@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { MessageCircle, ShoppingBag, Trash2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { CatalogNote, Empty, PageHeading, productAsset } from '../components/ui.jsx'
+import { CatalogNote, Empty, PageHeading, pagesDemo, productAsset } from '../components/ui.jsx'
 import { appConfig } from '../config/app.js'
 import { useOrders } from '../context/OrderContext.jsx'
 import { cartTotals, maxQuantity, money, notesLimit, productPrice, quantity, souvenirMessage, whatsappLink } from '../lib/shop.js'
@@ -39,7 +39,7 @@ export default function Order() {
   }
 
   return <>
-    <PageHeading eyebrow="Cinderamata" title="Daftar pesanan">Tinjau produk dan spesifikasi sebelum meminta penawaran melalui WhatsApp.</PageHeading>
+    <PageHeading eyebrow="Cinderamata" title="Daftar pesanan">{pagesDemo ? 'Tinjau dan ubah produk dalam keranjang demo.' : 'Tinjau produk dan spesifikasi sebelum meminta penawaran melalui WhatsApp.'}</PageHeading>
     <section className="container page-section">
       {!items.length ? <Empty title="Daftar pesanan masih kosong" icon={ShoppingBag}><p>Jelajahi katalog dan tambahkan cinderamata yang Anda inginkan.</p><Link to="/katalog" className="button button-primary">Lihat katalog</Link></Empty> : <>
         <CatalogNote />
@@ -65,7 +65,7 @@ export default function Order() {
             {totals.pending > 0 && <p className="muted">Harga referensi katalog, harga mulai dari, dan penawaran dikonfirmasi oleh admin.</p>}
             <p className="muted">{storageAvailable ? 'Daftar produk tersimpan di browser perangkat ini.' : 'Penyimpanan browser tidak tersedia. Daftar produk berlaku selama halaman terbuka.'}</p>
           </div>
-          <div className="panel checkout-panel"><h2>Data pemesan</h2><p className="muted">Detail ini dimasukkan ke draf WhatsApp.</p>
+          {pagesDemo ? <div className="panel"><h2>Keranjang demo</h2><p className="muted">Produk bisa ditambah, diubah, atau dihapus untuk simulasi.</p></div> : <div className="panel checkout-panel"><h2>Data pemesan</h2><p className="muted">Detail ini dimasukkan ke draf WhatsApp.</p>
             <form className="form-grid" onSubmit={checkout} onChange={() => setError('')}>
               <label className="field full">Nama pemesan<input name="name" autoComplete="name" maxLength="100" required /></label>
               <label className="field"><span>Nomor kontak <span className="optional">Opsional</span></span><input type="tel" name="contact" autoComplete="tel" maxLength="24" /></label>
@@ -78,7 +78,7 @@ export default function Order() {
               <button className="button button-primary full" type="submit"><MessageCircle size={18} />Buka draf WhatsApp</button>
               <p className="muted full">Periksa dan kirim pesan dari WhatsApp. File desain bisa dilampirkan melalui chat.</p>
             </form>
-          </div>
+          </div>}
         </div>
       </>}
     </section>
