@@ -6,7 +6,7 @@ export const appConfig = {
   instagramUrl: '',
   mapsUrl: '',
   siteUrl: '',
-  exampleCatalog: true,
+  exampleCatalog: false,
 }
 
 export const siteDescription = 'Jelajahi plakat, piala, dan cinderamata custom Ukir Pecah. Hitung estimasi biaya cetak dokumen dan foto.'
