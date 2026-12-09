@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, Search, ShoppingBag } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ProductCard } from '../components/Products.jsx'
-import { CatalogNote, Empty, PageHeading, pagesDemo, productAsset, WhatsApp } from '../components/ui.jsx'
+import { CatalogNote, Empty, PageHeading, productAsset, WhatsApp } from '../components/ui.jsx'
 import { appConfig } from '../config/app.js'
 import { useOrders } from '../context/OrderContext.jsx'
 import categories from '../data/categories.json'
@@ -105,7 +105,7 @@ function Product({ product, focusForm }) {
           <label className="field">Jumlah<input ref={countInput} type="number" min={minimum} max={maxQuantity} step="1" inputMode="numeric" required value={count} onChange={(event) => setCount(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? 'product-error' : undefined} /></label>
           <label className="field full"><span>Catatan atau spesifikasi <span className="optional">Opsional</span></span><textarea maxLength={notesLimit} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Nama acara, tulisan, atau kebutuhan desain" /></label>
           {error && <p className="error full" role="alert" id="product-error">{error}</p>}
-          <div className="actions full"><button className="button button-primary" type="submit"><ShoppingBag size={17} />{pagesDemo ? 'Tambah ke keranjang' : 'Tambahkan ke pesanan'}</button>{validCount && <WhatsApp className="button button-light-outline" message={souvenirMessage([{ product, ...details }], {}, appConfig.exampleCatalog)}>Tanya via WhatsApp</WhatsApp>}</div>
+          <div className="actions full"><button className="button button-primary" type="submit"><ShoppingBag size={17} />Tambahkan ke pesanan</button>{validCount && <WhatsApp className="button button-light-outline" message={souvenirMessage([{ product, ...details }], {}, appConfig.exampleCatalog)}>Tanya via WhatsApp</WhatsApp>}</div>
           {added && <div className="notice full" role="status">Produk ditambahkan. <Link to="/pesanan" className="text-link">Lihat daftar pesanan</Link></div>}
         </form>}
       </div>
