@@ -35,3 +35,4 @@ Daftar produk tersimpan melalui LocalStorage perangkat. Perhitungan cetak tersed
 Pengaturan build untuk hosting statis adalah `npm ci`, `npm run build`, dan direktori publikasi `dist`. Vite memakai path relatif dan HashRouter sehingga aset dan rute bekerja saat aplikasi disajikan di root maupun subdirektori. [Dokumentasi path relatif Vite](https://vite.dev/guide/build.html#relative-base).
 
 Setelah workflow pada branch `main` berhasil, buka tab **Actions** dan unduh **ukir-pecah-dist** dari bagian **Artifacts** pada run tersebut. Ekstrak ZIP dan unggah isinya ke hosting statis. Pastikan `index.html` berada di root direktori publikasi. Folder `dist/` tetap diabaikan Git.
+`npm run build:pages` membuat demo nonkomersial di `dist-pages/`. Untuk menerbitkannya, pilih **GitHub Actions** di **Settings → Pages → Source**. Workflow **Deploy demo to GitHub Pages** berjalan saat push ke main dan dapat dipicu dari tab Actions.

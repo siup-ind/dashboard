@@ -3,7 +3,7 @@ import { Box, Gem, Gift, Layers, Shapes, Shield } from 'lucide-react'
 import categories from '../data/categories.json'
 import { appConfig } from '../config/app.js'
 import { productPrice } from '../lib/shop.js'
-import { productAsset } from './ui.jsx'
+import { pagesDemo, productAsset } from './ui.jsx'
 
 const categoryIcons = { souvenir: Gift, 'vandel-kaca': Shield, 'vandel-kayu': Box, 'vandel-akrilik': Layers, 'vandel-marmer': Gem }
 
@@ -25,7 +25,7 @@ export function ProductCard({ product }) {
       <h3><Link to={url}>{product.name}</Link></h3>
       <p>{product.short}</p>
       <strong className="product-price">{productPrice(product)}</strong>
-      <div className="product-actions"><Link className="button button-light-outline" to={url}>Lihat detail</Link>{product.available && <Link className="button button-primary" to={`${url}?tanya=1`}>Tanya/Pesan</Link>}</div>
+      <div className="product-actions"><Link className="button button-light-outline" to={url}>Lihat detail</Link>{!pagesDemo && product.available && <Link className="button button-primary" to={`${url}?tanya=1`}>Tanya/Pesan</Link>}</div>
     </div>
   </article>
 }

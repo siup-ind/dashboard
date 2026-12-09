@@ -1,7 +1,7 @@
 import { Clock3, Gem, Images, Printer, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { CategoryIcon, ProductCard } from '../components/Products.jsx'
-import { asset, CatalogNote, WhatsApp } from '../components/ui.jsx'
+import { asset, CatalogNote, pagesDemo, WhatsApp } from '../components/ui.jsx'
 import { appConfig } from '../config/app.js'
 import { printPricing } from '../config/print-pricing.js'
 import categories from '../data/categories.json'
@@ -41,6 +41,6 @@ export default function Home() {
       <div><p className="eyebrow"><span />Layanan percetakan</p><h2>Ketahui biaya cetak<br className="wide-only" /> sebelum memesan.</h2><p>Gabungkan beberapa kebutuhan cetak dokumen dan foto dalam satu estimasi.</p><Link to="/percetakan" className="button button-accent"><Printer size={17} />Buka kalkulator</Link></div>
       <div className="rate-preview"><div><Printer /><span><strong>Cetak dokumen</strong><small>Hitam putih dan warna</small></span></div>{printPricing.document.types.map((type) => <p key={type.id}><span>{type.name}</span><strong>{priceRange(type.min, type.max)} / lembar</strong></p>)}<div><Images /><span><strong>Cetak foto</strong><small>{printPricing.photo.sizes.filter(({ active }) => active).map(({ name }) => name).join(' · ') || 'Tanyakan pilihan ukuran ke admin'}</small></span></div></div>
     </div></section>
-    <section className="container consultation"><div><h2>Punya desain sendiri?</h2><p>Ceritakan kebutuhanmu. Kirim logo atau referensi desain melalui WhatsApp.</p></div><WhatsApp>Diskusi desain</WhatsApp></section>
+    {!pagesDemo && <section className="container consultation"><div><h2>Punya desain sendiri?</h2><p>Ceritakan kebutuhanmu. Kirim logo atau referensi desain melalui WhatsApp.</p></div><WhatsApp>Diskusi desain</WhatsApp></section>}
   </>
 }

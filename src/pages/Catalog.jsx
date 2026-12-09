@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, Search, ShoppingBag } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ProductCard } from '../components/Products.jsx'
-import { CatalogNote, Empty, PageHeading, productAsset, WhatsApp } from '../components/ui.jsx'
+import { CatalogNote, Empty, PageHeading, pagesDemo, productAsset, WhatsApp } from '../components/ui.jsx'
 import { appConfig } from '../config/app.js'
 import { useOrders } from '../context/OrderContext.jsx'
 import categories from '../data/categories.json'
@@ -100,7 +100,7 @@ function Product({ product, focusForm }) {
           {product.minOrder && <div><dt>Minimum pesanan</dt><dd>{minimum} item</dd></div>}
           {product.leadTime && <div><dt>Waktu pengerjaan</dt><dd>{product.leadTime}</dd></div>}
         </dl>}
-        {product.available && <form className="form-grid" onSubmit={add} noValidate onChange={() => { setAdded(false); setError('') }}>
+        {!pagesDemo && product.available && <form className="form-grid" onSubmit={add} noValidate onChange={() => { setAdded(false); setError('') }}>
           {Object.entries(product.options ?? {}).map(([label, choices]) => <label className="field" key={label}>{label}<select value={options[label] ?? ''} onChange={(event) => setOptions({ ...options, [label]: event.target.value })}><option value="">Diskusikan dengan admin</option>{choices.map((choice) => <option key={choice}>{choice}</option>)}</select></label>)}
           <label className="field">Jumlah<input ref={countInput} type="number" min={minimum} max={maxQuantity} step="1" inputMode="numeric" required value={count} onChange={(event) => setCount(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? 'product-error' : undefined} /></label>
           <label className="field full"><span>Catatan atau spesifikasi <span className="optional">Opsional</span></span><textarea maxLength={notesLimit} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="Nama acara, tulisan, atau kebutuhan desain" /></label>
