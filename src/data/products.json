@@ -1,0 +1,51 @@
+[
+  {
+    "id": "PLK-001", "slug": "plakat-akrilik-prisma", "name": "Plakat Akrilik Prisma", "category": "plakat",
+    "short": "Plakat bening bersegi dengan dudukan navy untuk acara penghargaan.",
+    "description": "Siluet bersegi memberi ruang untuk nama, logo, dan pesan penghargaan. Cocok sebagai kenang-kenangan untuk acara kampus, instansi, dan komunitas.",
+    "images": [{"file":"plakat","alt":"Plakat akrilik bening bersegi dengan dudukan navy"}],
+    "priceType": "quote", "available": true, "featured": true, "badge": "Bisa custom",
+    "options": {"Ukuran": ["Kecil", "Sedang", "Besar"], "Dudukan": ["Navy", "Bening"]},
+    "customization": "Nama, logo, dan kalimat penghargaan"
+  },
+  {
+    "id": "AKR-001", "slug": "display-akrilik-arka", "name": "Display Akrilik Arka", "category": "akrilik",
+    "short": "Display meja dengan lengkung lembut dan aksen biru tinta.",
+    "description": "Akrilik berbentuk lengkung untuk identitas meja, papan nama, atau hadiah personal. Komposisi grafis bisa disesuaikan dengan kebutuhan acara.",
+    "images": [{"file":"akrilik","alt":"Display meja berbentuk lengkung dari akrilik bening dan biru"}],
+    "priceType": "quote", "available": true, "featured": true,
+    "options": {"Finishing": ["Bening", "Biru tinta"]}, "customization": "Nama, logo, atau desain display"
+  },
+  {
+    "id": "PLA-001", "slug": "piala-kejuaraan-aurum", "name": "Piala Kejuaraan Aurum", "category": "piala",
+    "short": "Piala beraksen keemasan dengan dudukan gelap untuk para juara.",
+    "description": "Piala bergaya klasik dengan bentuk cup dan dudukan kokoh. Tambahkan nama lomba, peringkat, atau nama penyelenggara pada bagian dudukan.",
+    "images": [{"file":"piala","alt":"Piala logam keemasan dengan dudukan hitam"}],
+    "priceType": "quote", "available": true, "featured": true,
+    "options": {"Ukuran": ["Kecil", "Sedang", "Besar"]}, "customization": "Nama acara dan peringkat"
+  },
+  {
+    "id": "MDL-001", "slug": "medali-laurel", "name": "Medali Laurel", "category": "medali",
+    "short": "Medali bundar bermotif laurel dengan pita navy.",
+    "description": "Medali untuk lomba sekolah, acara olahraga, atau penghargaan komunitas. Detail di sisi muka dapat mengikuti tema acara.",
+    "images": [{"file":"medali","alt":"Medali keemasan bermotif laurel dengan pita navy"}],
+    "priceType": "quote", "available": true, "featured": false,
+    "options": {"Warna medali": ["Emas", "Perak", "Perunggu"]}, "customization": "Logo dan nama acara"
+  },
+  {
+    "id": "VND-001", "slug": "vandel-kayu-perisai", "name": "Vandel Kayu Perisai", "category": "vandel",
+    "short": "Vandel berbentuk perisai dengan serat kayu dan aksen metalik.",
+    "description": "Cinderamata bergaya formal untuk instansi, organisasi, dan kunjungan kerja. Panel depan dapat memuat identitas kegiatan atau ucapan terima kasih.",
+    "images": [{"file":"vandel","alt":"Vandel kayu berbentuk perisai dengan aksen emas"}],
+    "priceType": "quote", "available": true, "featured": false,
+    "options": {"Finishing": ["Kayu gelap", "Kayu natural"]}, "customization": "Logo instansi dan tulisan"
+  },
+  {
+    "id": "CUS-001", "slug": "set-cinderamata-custom", "name": "Set Cinderamata Custom", "category": "custom",
+    "short": "Set kenang-kenangan dengan bentuk dan personalisasi sesuai kebutuhan.",
+    "description": "Kombinasi bentuk geometris dan lingkaran untuk hadiah acara atau identitas komunitas. Gunakan contoh ini sebagai titik awal untuk mendiskusikan bentuk, material, dan desain.",
+    "images": [{"file":"custom","alt":"Dua cinderamata custom dari kayu navy dan akrilik"}],
+    "priceType": "quote", "available": true, "featured": false,
+    "options": {"Material": ["Akrilik", "Kayu", "Kombinasi"]}, "customization": "Bentuk, ukuran, dan desain"
+  }
+]
