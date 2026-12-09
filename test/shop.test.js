@@ -47,12 +47,14 @@ test('subtotal cinderamata hanya menghitung harga pasti dan draf mempertahankan 
   const fixed = { name: 'Piala', priceType: 'fixed', price: 30000 }
   const starting = { name: 'Medali', priceType: 'starting_from', startingPrice: 5000 }
   const quote = { name: 'Plakat', priceType: 'quote' }
-  const items = [fixed, starting, quote].map((product) => ({ product, quantity: 2, options: { Warna: 'Navy' }, notes: 'Nama & logo' }))
-  assert.deepEqual(cartTotals(items), { subtotal: 60000, pending: 2 })
+  const reference = { name: 'Box Vandel', priceType: 'reference', price: 95000, maxPrice: 105000 }
+  const items = [fixed, starting, quote, reference].map((product) => ({ product, quantity: 2, options: { Warna: 'Navy' }, notes: 'Nama & logo' }))
+  assert.deepEqual(cartTotals(items), { subtotal: 60000, pending: 3 })
   assert.equal(productPrice(starting), 'Mulai Rp5.000')
   assert.equal(productPrice(quote), 'Hubungi kami untuk harga')
   const message = souvenirMessage(items, { name: 'Rani', method: 'Dikirim', address: 'Telang' }, true)
   assert.match(message, /Nama: Rani[\s\S]+Alamat pengiriman: Telang[\s\S]+Warna: Navy[\s\S]+Subtotal harga tetap: Rp60\.000/)
+  assert.ok(message.includes('Harga referensi katalog: Rp95.000–Rp105.000'))
   const url = new URL(whatsappLink('6281235686671', message))
   assert.equal(url.pathname, '/6281235686671')
   assert.equal(url.searchParams.get('text'), message)

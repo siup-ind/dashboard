@@ -62,7 +62,7 @@ export default function Order() {
               </article>
             })}
             <div className="subtotal"><span>{totals.pending ? 'Subtotal harga tetap' : 'Total produk'}</span><strong>{invalidItems || totals.pending === items.length ? '—' : money(totals.subtotal)}</strong></div>
-            {totals.pending > 0 && <p className="muted">Harga akhir untuk produk penawaran atau harga mulai dari dikonfirmasi oleh admin.</p>}
+            {totals.pending > 0 && <p className="muted">Harga referensi katalog, harga mulai dari, dan penawaran dikonfirmasi oleh admin.</p>}
             <p className="muted">{storageAvailable ? 'Daftar produk tersimpan di browser perangkat ini.' : 'Penyimpanan browser tidak tersedia. Daftar produk berlaku selama halaman terbuka.'}</p>
           </div>
           <div className="panel checkout-panel"><h2>Data pemesan</h2><p className="muted">Detail ini dimasukkan ke draf WhatsApp.</p>

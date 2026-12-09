@@ -4,7 +4,10 @@ import { appConfig } from '../config/app.js'
 import { whatsappLink } from '../lib/shop.js'
 
 export const asset = (path) => `${import.meta.env.BASE_URL}assets/${path}`
-export const productAsset = (file) => asset(`products/${file}.webp`)
+export const productAsset = (file) => {
+  const path = /\.[a-z0-9]+$/i.test(file) ? file : `${file}.webp`
+  return asset(`products/${path.split('/').map(encodeURIComponent).join('/')}`)
+}
 export const consultation = 'Halo Ukir Pecah, saya ingin berkonsultasi tentang cinderamata atau layanan percetakan.'
 
 export function Brand() {
@@ -26,5 +29,5 @@ export function Empty({ title, children, icon: Icon = PackageOpen }) {
 }
 
 export function CatalogNote() {
-  return appConfig.exampleCatalog && <p className="notice">Katalog ini berisi contoh visual. Detail produk dan ketersediaan dikonfirmasi oleh admin.</p>
+  return <p className="notice">Harga mengacu pada katalog 2024. Konfirmasi harga terkini dan ketersediaan dengan admin.</p>
 }

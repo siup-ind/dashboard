@@ -14,6 +14,7 @@ export function quantity(value, minimum = 1) {
 
 export function productPrice(product) {
   if (product.priceType === 'fixed' && Number.isSafeInteger(product.price) && product.price >= 0) return money(product.price)
+  if (product.priceType === 'reference' && Number.isSafeInteger(product.price) && product.price >= 0) return priceRange(product.price, product.maxPrice ?? product.price)
   if (product.priceType === 'starting_from' && Number.isSafeInteger(product.startingPrice) && product.startingPrice >= 0) return `Mulai ${money(product.startingPrice)}`
   return 'Hubungi kami untuk harga'
 }
@@ -75,7 +76,7 @@ export function souvenirMessage(items, customer = {}, example = false) {
     ...items.flatMap(({ product, quantity: count, options, notes }, index) => [
       `${index + 1}. ${product.name}`, `   Jumlah: ${count}`,
       ...Object.entries(options).filter(([, value]) => value).map(([label, value]) => `   ${label}: ${value}`),
-      `   Harga satuan: ${productPrice(product)}`,
+      `   ${product.priceType === 'reference' ? 'Harga referensi katalog' : 'Harga satuan'}: ${productPrice(product)}`,
       ...(notes ? [`   Catatan: ${notes}`] : []),
     ]),
     ...(totals.subtotal || !totals.pending ? ['', `${totals.pending ? 'Subtotal harga tetap' : 'Total produk'}: ${money(totals.subtotal)}`] : []),

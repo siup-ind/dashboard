@@ -1,8 +1,7 @@
 [
-  {"id":"plakat","name":"Plakat","description":"Penghargaan dan kenang-kenangan","image":"plakat"},
-  {"id":"akrilik","name":"Akrilik","description":"Display dan hadiah personal","image":"akrilik"},
-  {"id":"piala","name":"Piala","description":"Perlombaan dan apresiasi","image":"piala"},
-  {"id":"medali","name":"Medali","description":"Apresiasi untuk setiap pencapaian","image":"medali"},
-  {"id":"vandel","name":"Vandel & Cinderamata","description":"Kenang-kenangan untuk acara","image":"vandel"},
-  {"id":"custom","name":"Custom","description":"Cinderamata sesuai desainmu","image":"custom"}
+  {"id": "souvenir", "name": "Souvenir", "description": "Hadiah personal, wisuda, dan kebutuhan acara"},
+  {"id": "vandel-kaca", "name": "Vandel Kaca", "description": "Plakat kaca dua lapis untuk penghargaan"},
+  {"id": "vandel-kayu", "name": "Vandel Kayu", "description": "Plakat kayu dan kotak vandel"},
+  {"id": "vandel-akrilik", "name": "Vandel Akrilik", "description": "Plakat akrilik dengan cetak UV"},
+  {"id": "vandel-marmer", "name": "Vandel Marmer", "description": "Plakat marmer dalam berbagai bentuk"}
 ]

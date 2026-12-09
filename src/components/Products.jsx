@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
-import { Box, Gem, Medal, Shapes, Shield, Trophy } from 'lucide-react'
+import { Box, Gem, Gift, Layers, Shapes, Shield } from 'lucide-react'
 import categories from '../data/categories.json'
 import { appConfig } from '../config/app.js'
 import { productPrice } from '../lib/shop.js'
 import { productAsset } from './ui.jsx'
 
-const categoryIcons = { plakat: Shield, akrilik: Gem, piala: Trophy, medali: Medal, vandel: Box, custom: Shapes }
+const categoryIcons = { souvenir: Gift, 'vandel-kaca': Shield, 'vandel-kayu': Box, 'vandel-akrilik': Layers, 'vandel-marmer': Gem }
 
 export function CategoryIcon({ category, size = 25 }) {
   const Icon = categoryIcons[category] ?? Shapes
@@ -21,7 +21,7 @@ export function ProductCard({ product }) {
       {product.badge && product.available && <span className="image-label">{product.badge}</span>}
     </Link>
     <div className="product-body">
-      <div className="product-meta"><span>{categories.find(({ id }) => id === product.category)?.name ?? 'Cinderamata'}</span><span>{product.available ? (appConfig.exampleCatalog ? 'Contoh produk' : 'Tersedia') : 'Belum tersedia'}</span></div>
+      <div className="product-meta"><span>{categories.find(({ id }) => id === product.category)?.name ?? 'Cinderamata'}</span><span>{product.available ? (appConfig.exampleCatalog ? 'Contoh produk' : 'Katalog 2024') : 'Belum tersedia'}</span></div>
       <h3><Link to={url}>{product.name}</Link></h3>
       <p>{product.short}</p>
       <strong className="product-price">{productPrice(product)}</strong>

@@ -9,13 +9,15 @@ import categories from '../data/categories.json'
 import products from '../data/products.json'
 import { maxQuantity, notesLimit, productPrice, quantity, souvenirMessage } from '../lib/shop.js'
 
-const knownPrice = (product) => product.priceType === 'fixed' ? product.price : product.priceType === 'starting_from' ? product.startingPrice : null
+const knownPrice = (product) => product.priceType === 'starting_from' ? product.startingPrice : product.price
+const pageSize = 24
 
 export function Catalog() {
   const [params, setParams] = useSearchParams()
   const category = categories.some(({ id }) => id === params.get('kategori')) ? params.get('kategori') : ''
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState('featured')
+  const [visibleCount, setVisibleCount] = useState(pageSize)
   const filtered = products.filter((product) => (!category || product.category === category) && product.name.toLowerCase().includes(search.trim().toLowerCase()))
   filtered.sort((a, b) => {
     if (sort === 'name') return a.name.localeCompare(b.name, 'id')
@@ -27,16 +29,18 @@ export function Catalog() {
     setParams({}, { replace: true })
     setSearch('')
     setSort('featured')
+    setVisibleCount(pageSize)
   }
 
   return <>
-    <PageHeading eyebrow="Koleksi Ukir Pecah" title="Katalog cinderamata">Temukan plakat, piala, dan kenang-kenangan yang bisa disesuaikan untuk acara Anda.</PageHeading>
+    <PageHeading eyebrow="Koleksi Ukir Pecah" title="Katalog cinderamata">Temukan souvenir serta vandel kaca, kayu, akrilik, dan marmer untuk acara Anda.</PageHeading>
     <section className="container page-section" aria-label="Daftar produk">
-      <div className="catalog-toolbar"><label className="search"><Search size={19} /><span className="sr-only">Cari nama produk</span><input type="search" placeholder="Cari nama produk…" value={search} onChange={(event) => setSearch(event.target.value)} /></label><label className="sort-label">Urutkan<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Unggulan</option><option value="name">Nama (A–Z)</option><option value="price">Harga terendah</option></select></label></div>
-      <div className="filter-row" aria-label="Filter kategori">{[{ id: '', name: 'Semua produk' }, ...categories].map(({ id, name }) => <button type="button" key={id} aria-pressed={category === id} onClick={() => setParams(id ? { kategori: id } : {}, { replace: true })}>{name}</button>)}</div>
+      <div className="catalog-toolbar"><label className="search"><Search size={19} /><span className="sr-only">Cari nama produk</span><input type="search" placeholder="Cari nama produk…" value={search} onChange={(event) => { setSearch(event.target.value); setVisibleCount(pageSize) }} /></label><label className="sort-label">Urutkan<select value={sort} onChange={(event) => { setSort(event.target.value); setVisibleCount(pageSize) }}><option value="featured">Unggulan</option><option value="name">Nama (A–Z)</option><option value="price">Harga terendah</option></select></label></div>
+      <div className="filter-row" aria-label="Filter kategori">{[{ id: '', name: 'Semua produk' }, ...categories].map(({ id, name }) => <button type="button" key={id} aria-pressed={category === id} onClick={() => { setParams(id ? { kategori: id } : {}, { replace: true }); setVisibleCount(pageSize) }}>{name}</button>)}</div>
       <CatalogNote />
       <p className="results-count" aria-live="polite">{filtered.length} produk</p>
-      {filtered.length ? <div className="product-grid">{filtered.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <Empty title="Produk tidak ditemukan" icon={Search}><p>Coba kata kunci atau kategori lain.</p><button type="button" className="button button-light-outline" onClick={reset}>Reset pencarian</button></Empty>}
+      {filtered.length ? <div className="product-grid">{filtered.slice(0, visibleCount).map((product) => <ProductCard key={product.id} product={product} />)}</div> : <Empty title="Produk tidak ditemukan" icon={Search}><p>Coba kata kunci atau kategori lain.</p><button type="button" className="button button-light-outline" onClick={reset}>Reset pencarian</button></Empty>}
+      {filtered.length > visibleCount && <div className="catalog-more"><button type="button" className="button button-light-outline" onClick={() => setVisibleCount(visibleCount + pageSize)}>Tampilkan lebih banyak</button><span className="muted" aria-live="polite">{visibleCount} dari {filtered.length} produk ditampilkan</span></div>}
     </section>
   </>
 }
@@ -90,7 +94,7 @@ function Product({ product, focusForm }) {
       <div className="detail-content">
         <p className="eyebrow"><span />{category?.name ?? 'Cinderamata'}</p><h1>{product.name}</h1><p className="detail-description">{product.description}</p>
         <p className="detail-price">{productPrice(product)}</p>
-        <p className="availability">{product.available ? (appConfig.exampleCatalog ? 'Contoh produk · konfirmasi ketersediaan ke admin' : 'Tersedia') : 'Belum tersedia'}</p>
+        <p className="availability">{product.available ? 'Referensi katalog 2024 · konfirmasi harga dan ketersediaan ke admin' : 'Belum tersedia'}</p>
         {(product.customization || product.leadTime || product.minOrder) && <dl className="specs">
           {product.customization && <div><dt>Personalisasi</dt><dd>{product.customization}</dd></div>}
           {product.minOrder && <div><dt>Minimum pesanan</dt><dd>{minimum} item</dd></div>}
